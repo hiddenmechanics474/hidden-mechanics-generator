@@ -1,0 +1,17 @@
+name: Voice Test
+on: workflow_dispatch
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - run: pip install kokoro soundfile
+      - run: python voice_test.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples
+          path: samples/
