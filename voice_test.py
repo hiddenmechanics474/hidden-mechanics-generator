@@ -1,12 +1,12 @@
-from kokoro import KPipeline
+from kokoro_onnx import Kokoro
 import soundfile as sf
-import numpy as np, os
+import os
 
 text = "Your rice cooker has no timer. So how does it know the exact second to stop?"
 voices = ["am_michael", "am_fenrir", "am_puck"]
 os.makedirs("samples", exist_ok=True)
-pipe = KPipeline(lang_code="a")
+kokoro = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
 for voice in voices:
-    chunks = [audio for _, _, audio in pipe(text, voice=voice, speed=0.95)]
-    sf.write(f"samples/{voice}.wav", np.concatenate(chunks), 24000)
+    samples, sample_rate = kokoro.create(text, voice=voice, speed=0.95, lang="en-us")
+    sf.write(f"samples/{voice}.wav", samples, sample_rate)
     print("done", voice)
